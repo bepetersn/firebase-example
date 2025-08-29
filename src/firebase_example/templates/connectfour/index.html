@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import 'connectfour/inner_game_info.macro.html' as inner_game_info %}
+
+{% block title %}
+A Public 'Four-in-a-Row' Game
+{% endblock %}
+
+
+{% block head %}
+{{ super()}}
+{% endblock %}
+
+
+{% block content_body %}
+
+{############### New Game Form ##############}
+
+<section class="section">
+  <div class="container">
+    <h3 class="title is-4">Enter a Name for Your New Game, OR...</h3>
+    <h3 class="title is-5">The Name of an Existing Game</h3>
+    <div hx-target="this" hx-swap="outerHTML" class="box">
+      <div class="field">
+        <label style="display: inline" class="label" for="game_title">Game Title</label>:
+        <span class="is-italic">{{ game.title if game else "Your Game Title Here..." }}</span>
+        {# an input is as yet to-be-seen, but will be swapped in via the /connectfour/game/edit/ route #}
+      </div>
+      <button hx-get="/connectfour/game/edit/" class="button is-primary is-fullwidth">
+        Click to Get Started
+      </button>
+    </div>
+  </div>
+</section>
+
+{############### Game Information ##############}
+
+<section class="section">
+  <div class="container">
+    <div id="GameInfo" class="box">
+    {{ inner_game_info.inner_game_info(game) }}
+    </div>
+  </div>
+</section>
+
+{% endblock content_body %}
+
+{% block footer %}
+{{ super()}}
+<script>
+  htmx.logAll();
+</script>
+{% endblock %}

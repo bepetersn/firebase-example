@@ -1,0 +1,17 @@
+
+{% extends "base.html" %}
+
+{% block title %}Firebase Example Applications{% endblock %}
+
+{% block content_header %}
+<h1>Firebase Example Applications</h1>
+{% endblock content_header %}
+
+{% block content_body %}
+
+{############### Links to examples ##############}
+{% for example in ["connectfour", "cities"] %}
+    <p><a href="/{{ example }}/">Go to {{ example }} example</a></p>
+{% endfor %}
+
+{% endblock content_body %}

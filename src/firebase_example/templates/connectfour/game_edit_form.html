@@ -1,0 +1,18 @@
+<section class="section">
+  <div class="container">
+    <form hx-put="/connectfour/game/" hx-target="#GameInfo" hx-swap="innerHTML" class="box">
+      <div class="field">
+        <label class="label" for="game_title">Game Title</label>
+        <div class="control">
+          <input class="input" type="text" id="game_title" name="game_title" value="{{ game.title if game else '' }}" placeholder="Your Game Title Here...">
+        </div>
+      </div>
+      <div class="buttons">
+        <button class="button is-primary" type="submit">Submit</button>
+        <button class="button is-light" hx-get="/connectfour/">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+{# Note: hx-target="this" and hx-swap="outerHTML" together mean a PUT or GET response can replace the entire form #}

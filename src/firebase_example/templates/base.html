@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" hx-debug="true">
+<head>
+    {% block head %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <script async src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js" integrity="sha384-Akqfrbj/HpNVo8k11SXBb6TlBWmXXlYQrCSqEWmyKJe+hDm3Z/B2WVG4smwBkRVm" crossorigin="anonymous"></script>
+    {% endblock %}
+</head>
+<body>
+    <section id="content" class="section">
+    {% block content %}
+    {% block content_header %}
+    {% endblock content_header %}
+    {% block content_body %}
+    {% endblock content_body %}
+    {% endblock content %}
+    </section>
+    <div id="footer">
+        {% block footer %}
+        {% endblock %}
+    </div>
+</body>
+</html>

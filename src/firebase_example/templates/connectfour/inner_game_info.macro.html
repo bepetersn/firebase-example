@@ -1,0 +1,24 @@
+{% macro inner_game_info(game) -%}
+<h2 class="title is-4">Current Game:</h2>
+{% if not game %}
+<p class="has-text-danger">No game available yet.</p>
+{% else %}
+<div class="box">
+  {% for row in game.board.split("/") %}
+  <div class="columns is-gapless">
+    {% for cell in row %}
+    <div class="column has-text-centered" style="border: 1px solid #ddd; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+      {% if cell == "0" %}
+      <div style="width: 50px; height: 50px; background-color: lightgrey; border-radius: 50%;"></div>
+      {% elif cell == "1" %}
+      <div style="width: 50px; height: 50px; background-color: yellow; border-radius: 50%;"></div>
+      {% elif cell == "2" %}
+      <div style="width: 50px; height: 50px; background-color: red; border-radius: 50%;"></div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{%- endmacro %}
